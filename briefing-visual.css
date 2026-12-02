@@ -1,0 +1,136 @@
+#orcamento {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-bottom: clamp(6rem, 9vw, 9rem);
+  background-color: #011879;
+}
+#orcamento .briefing-intro .eyebrow {
+  margin: 0;
+  line-height: 0;
+}
+#orcamento .briefing-intro .eyebrow img { width: min(100%, 30rem); height: auto; }
+@media (min-width: 901px) {
+  #orcamento .briefing-layout {
+    width: 81%;
+    max-width: 94rem;
+    margin-inline: auto;
+    grid-template-columns: minmax(0, .84fr) minmax(0, 1fr);
+    gap: clamp(2rem, 7vw, 8rem);
+  }
+}
+@media (max-width: 900px) {
+  #orcamento {
+    background-size: auto 100%;
+    background-position: center;
+  }
+}
+#briefing-title {
+  font-size: clamp(2rem, 3.6vw, 4rem);
+  letter-spacing: -.045em;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+.briefing-pill-row { display: flex; align-items: center; gap: .1em; margin-bottom: .07em; }
+.briefing-pill-row > * {
+  display: inline-block;
+  padding: .04em .36em .09em;
+  border-radius: 999px;
+  background: #070709;
+  color: #fff;
+  font-weight: 900;
+  font-style: normal;
+}
+.briefing-pill-row .accent { background: #baff00; color: #080808; }
+#orcamento .briefing-intro > p:not(.eyebrow) { color: white; font-size: 1rem; line-height: 1.5; }
+#orcamento .briefing-intro > p strong { color: #c5ff00; }
+#orcamento .briefing-panel {
+  background: #f7f7f5;
+  border: 1px solid rgb(255 255 255 / 76%);
+  border-radius: 14px;
+  box-shadow: 0 16px 50px rgb(4 12 54 / 22%);
+}
+@supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+  #orcamento .briefing-panel {
+    background: rgb(250 251 255 / 79%);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+}
+#orcamento .form-step h3 {
+  width: fit-content;
+  max-width: 100%;
+  padding: .2em .65em;
+  background: #08080a;
+  color: white;
+  border-radius: 1em;
+  text-transform: uppercase;
+  font-size: clamp(1.2rem, 2vw, 2rem);
+  line-height: 1.12;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .briefing-pill-row { animation: capsule-drift 7s ease-in-out infinite; }
+  .briefing-pill-row:nth-child(2) { animation-delay: -.65s; }
+  .briefing-pill-row:nth-child(3) { animation-delay: -1.3s; }
+  .briefing-pill-row:nth-child(4) { animation-delay: -1.95s; }
+  .briefing-pill-row:nth-child(5) { animation-delay: -2.6s; }
+  .briefing-pill-row:nth-child(6) { animation-delay: -3.25s; }
+  #briefing-title:hover .briefing-pill-row { animation-play-state: paused; }
+}
+
+
+#orcamento { container-type: inline-size; padding: 0; border: 0; }
+.briefing-art { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+@keyframes briefing-sway { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
+.briefing-canvas { position: relative; width: 100%; }
+.briefing-canvas > svg { display: block; width: 100%; height: auto; }
+.briefing-strip { position: absolute; background-image: url("assets/briefing-original.jpg"); background-repeat: no-repeat; }
+@media (prefers-reduced-motion: no-preference) {
+  .briefing-strip { animation: briefing-sway 3.8s ease-in-out var(--phase) infinite alternate; }
+
+}
+#orcamento .briefing-intro > * {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+}
+#orcamento .briefing-panel {
+  background: linear-gradient(135deg, rgb(255 255 255 / 82%), rgb(228 237 255 / 66%));
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  backdrop-filter: blur(18px) saturate(125%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 65%), 0 14px 46px rgb(0 10 65 / 24%);
+}
+#orcamento #service-choices input:not(:checked) + span { background: rgb(255 255 255 / 35%); }
+@media (min-width: 901px) {
+  #orcamento .briefing-layout {
+    display: block; width: 100%; max-width: none; min-height: 52.89cqw;
+    padding: 2.86cqw 11.06cqw 6.77cqw 49.42cqw;
+  }
+  #orcamento .briefing-intro { padding: 0; }
+  #orcamento .briefing-panel { min-height: 43.26cqw; padding: 2.2cqw; }
+}
+@media (max-width: 900px) {
+  #orcamento { padding-bottom: 3rem; background: linear-gradient(145deg,#011879 54%,#174eb6 76%,#011879); }
+  #orcamento .briefing-layout { display: block; }
+  #orcamento .briefing-intro { padding: 0; }
+  .briefing-art { height: 105cqw; }
+  .briefing-canvas { width: 228%; }
+  #orcamento .briefing-intro { min-height: 104cqw; margin-bottom: 1rem; }
+}
+
+.briefing-strip:nth-of-type(1) { left:7.48487%; top:14.98439%; width:23.05999%; height:7.49220%; background-size:433.65155% 1334.72222%; background-position:9.72818% 16.19798%; --phase:-0.50s; }
+.briefing-strip:nth-of-type(2) { left:8.86076%; top:22.47659%; width:25.31646%; height:7.38814%; background-size:395.00000% 1353.52113%; background-position:11.86441% 24.26966%; --phase:-0.92s; }
+.briefing-strip:nth-of-type(3) { left:8.86076%; top:29.86472%; width:22.72977%; height:7.49220%; background-size:439.95157% 1334.72222%; background-position:11.46724% 32.28346%; --phase:-1.34s; }
+.briefing-strip:nth-of-type(4) { left:10.40176%; top:37.35692%; width:15.79527%; height:7.59625%; background-size:633.10105% 1316.43836%; background-position:12.35294% 40.42793%; --phase:-1.76s; }
+.briefing-strip:nth-of-type(5) { left:11.11723%; top:44.95317%; width:17.17116%; height:7.49220%; background-size:582.37179% 1334.72222%; background-position:13.42193% 48.59393%; --phase:-2.18s; }
+.briefing-strip:nth-of-type(6) { left:8.86076%; top:52.44537%; width:20.36324%; height:7.70031%; background-size:491.08108% 1298.64865%; background-position:11.12647% 56.82074%; --phase:-2.60s; }
+
+@keyframes briefing-note-sweep {
+  0%, 8% { transform: translateX(-100%); }
+  29%, 77% { transform: translateX(0); }
+  98%, 100% { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .briefing-note-wipe {
+    transform-box: fill-box;
+    animation: briefing-note-sweep 6s ease-in-out infinite;
+  }
+}
