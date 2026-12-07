@@ -4,7 +4,7 @@
   if (!reel) return;
   const track = reel.querySelector('.reel-track');
   const originals = [...track.children];
-  const padding = 4;
+  const padding = originals.length;
   const themes = ['blue', 'lime', 'ink', 'paper'];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let position = padding;
@@ -23,8 +23,15 @@
   track.append(...originals.slice(0, padding).map(clone));
   const rows = [...track.children];
 
+  function centerActive() {
+    const row = rows[position];
+    track.style.setProperty('--reel-offset', -(row.offsetLeft + row.offsetWidth / 2) + 'px');
+  }
+
+  new ResizeObserver(centerActive).observe(track);
+
   function paint() {
-    track.style.setProperty('--reel-position', position);
+    centerActive();
     reel.dataset.theme = themes[step % themes.length];
     rows.forEach((row, index) => row.querySelector('.reel-word').classList.toggle('is-active', index === position));
   }

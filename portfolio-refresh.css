@@ -1,0 +1,126 @@
+/* Portfolio visual refresh: square photo cards and typographic headline. */
+#portfolio .portfolio-headline {
+  margin: 0;
+  line-height: 1;
+}
+.portfolio-intro {
+  display: block;
+  font-size: clamp(1rem, 2.1vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  color: #151521;
+}
+.portfolio-emphasis {
+  display: inline-block;
+  margin-top: .06em;
+  padding-bottom: .04em;
+  font-size: clamp(2rem, 9vw, 8rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -.055em;
+  text-transform: uppercase;
+  color: #1000df;
+  background: linear-gradient(#70ff00, #70ff00) left bottom / 100% .09em no-repeat;
+}
+#portfolio .project-open{position:relative;display:block;width:100%;padding:0;overflow:hidden;border-radius:0;background:#020522;isolation:isolate;text-align:left;box-shadow:0 15px 25px #11163a16}
+#portfolio .project-image{height:auto;aspect-ratio:1.04;border-radius:0;position:relative;overflow:hidden}
+#portfolio .project-image>img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 40%}
+#portfolio .project-image:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(2,5,34,.22) 50%,rgba(2,5,34,.94) 75%,#020522 100%);pointer-events:none}
+#portfolio .project-tag{z-index:2;top:20px;left:22px;background:#fff;color:#12121b;border-left:6px solid #70ff00;font-weight:800;padding:8px 14px;line-height:1.2;font-size:12px;box-shadow:0 4px 12px #0002}
+#portfolio .project-info{position:absolute;z-index:3;bottom:25px;left:24px;right:72px;color:#fff;padding:0 0 0 13px;border-left:2px solid #70ff00}
+#portfolio .project-info>span{color:#e7e9fa;font-size:11px;font-weight:700;letter-spacing:.025em}
+#portfolio .project-info h3{font-size:clamp(21px,2.15vw,30px);font-weight:900;line-height:1.08;margin:10px 0}
+#portfolio .project-info p{color:#e1e4f5;font-size:14px;line-height:1.3;font-style:italic;margin:0}
+#portfolio .project-arrow{z-index:4;right:20px;bottom:30px;background:#70ff00;color:#071019;width:43px;height:43px;font-size:28px}
+@media(max-width:1050px) and (min-width:761px){#portfolio .project-image{aspect-ratio:.78}#portfolio .project-info{left:14px;right:55px;bottom:20px;padding-left:9px}#portfolio .project-info p{font-size:12px}#portfolio .project-arrow{right:10px;width:36px;height:36px}#portfolio .project-tag{left:14px;font-size:10px}}
+@media(max-width:760px){#portfolio .project-image{aspect-ratio:1}#portfolio .project-info h3{font-size:25px}#portfolio .project-info p{font-size:14px}}
+
+#portfolio .project-tag{display:flex;align-items:center;gap:7px}#portfolio .project-arrow{display:flex;align-items:center;justify-content:center}
+
+
+/* Horizontal event carousel, with the same navigation as the catalog. */
+.portfolio-carousel{position:relative}
+#portfolio .project-grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/3);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;min-height:0;padding:2px 0 20px}
+#portfolio .project-grid::-webkit-scrollbar{display:none}
+#portfolio .project{min-width:0;scroll-snap-align:start}
+#portfolio .project-image{aspect-ratio:.94}
+.portfolio-control{position:absolute;z-index:5;top:50%;transform:translateY(-50%);width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#a5fa19;color:#12121b;box-shadow:0 3px 10px #0001;padding:0}
+.portfolio-prev{left:-20px}.portfolio-next{right:-20px}.portfolio-prev svg{transform:rotate(180deg)}.portfolio-control:disabled{opacity:.4;cursor:default}
+@media(max-width:1050px){#portfolio .project-grid{grid-auto-columns:calc((100% - 24px)/2)}}
+@media(max-width:760px){#portfolio .project-grid{grid-auto-columns:90%;gap:16px}#portfolio .project-image{aspect-ratio:.88}.portfolio-control{width:34px;height:34px}.portfolio-prev{left:-12px}.portfolio-next{right:-12px}}
+
+/* Every event uses the same hierarchy, including future additions. */
+#portfolio .project-info h3{text-transform:uppercase;font-size:clamp(22px,2.1vw,29px);line-height:1.05;margin:7px 0 10px}
+#portfolio .project-info .project-tagline{font-size:16px;font-weight:700;font-style:normal;line-height:1.25;color:#fff;margin:0 0 8px}
+#portfolio .project-info p:not(.project-tagline){font-size:12px;line-height:1.35}
+@media(max-width:760px){#portfolio .project-info h3{font-size:24px}#portfolio .project-info .project-tagline{font-size:15px}}
+
+#portfolio-title {
+  max-width: none;
+  margin: 0 0 2rem;
+}
+#portfolio-title picture,
+#portfolio-title picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+#portfolio > .filter-row {
+  justify-content: center;
+}
+
+#portfolio-title .portfolio-mobile-portrait { display: none; }
+@media (max-width: 760px) {
+  #portfolio-title {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  #portfolio-title picture { max-width: 32rem; }
+  #portfolio-title .portfolio-mobile-portrait {
+    display: block;
+    width: min(86%, 22rem);
+    height: auto;
+  }
+}
+
+#portfolio-view { display: flex; width: fit-content; margin: 0 auto 20px; }
+#all-events { width: min(1120px, calc(100% - 24px)); overscroll-behavior: contain; }
+body:has(#all-events[open]) { overflow: hidden; }
+#all-events-title { font-size: clamp(22px, 3vw, 32px); }
+#all-events .dialog-top { z-index: 6; }
+.all-events-body { padding: clamp(16px, 3vw, 32px); }
+#all-events .filter-row { flex-wrap: wrap; }
+.all-events-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 20px; }
+.all-events-grid .project { max-width: 370px; width: 100%; }
+
+.portfolio-lenses {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+.portfolio-bubble-field canvas {
+  position: absolute;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+  opacity: 0;
+}
+@media (max-width: 760px) {
+  .portfolio-lenses { max-width: 32rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-bubble-field canvas { display: none; }
+}
+
+.tone-portfolio { position: relative; }
+.portfolio-bubble-field {
+  position: absolute;
+  inset: 0 0 auto;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}

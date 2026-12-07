@@ -1,0 +1,88 @@
+:is(#project-dialog.portfolio-detail, #all-events) {
+  color: #101112;
+  border: 1px solid rgb(255 255 255 / 68%);
+  border-radius: 16px;
+  background: #eef0ef;
+  box-shadow: 0 24px 80px #11132644;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :is(#project-dialog.portfolio-detail, #all-events) {
+    background: linear-gradient(120deg, rgb(255 255 255 / 76%), rgb(246 250 245 / 63%));
+    -webkit-backdrop-filter: blur(24px) saturate(115%);
+    backdrop-filter: blur(24px) saturate(115%);
+  }
+}
+:is(.portfolio-detail, #all-events)::backdrop { background: rgb(18 23 32 / 30%); backdrop-filter: blur(3px); }
+:is(.portfolio-detail, #all-events) .dialog-top {
+  background: rgb(248 250 249 / 66%);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.portfolio-detail .dialog-copy {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(22px, 3vw, 40px) clamp(18px, 2.5vw, 32px) 24px;
+}
+.portfolio-detail .dialog-copy::before {
+  content: ""; position: absolute; z-index: -1; top: -65px; left: -84px;
+  width: 124px; height: 152px; border-radius: 50%; background: #171818;
+  box-shadow: 14px 0 #9dfa18; transform: rotate(22deg);
+}
+.portfolio-detail .dialog-copy::after {
+  content: ""; position: absolute; z-index: -1; top: -31px; right: -62px;
+  width: 135px; height: 55px; border-radius: 50%; background: #3332;
+  box-shadow: 0 54px 0 -6px #3332, 0 93px 0 -12px #3332;
+}
+.portfolio-detail :is(#dialog-category,.project-facts) { display: none; }
+.portfolio-detail #dialog-title {
+  width: fit-content; text-align: center; text-transform: uppercase;
+  margin: 14px 0 22px; line-height: .92; font-size: clamp(32px, 3vw, 48px);
+}
+.portfolio-detail #dialog-title strong { font-weight: 950; }
+.portfolio-detail #dialog-title small { display: block; font-size: .53em; font-weight: 500; letter-spacing: .1em; margin-top: .2em; }
+.portfolio-detail #dialog-description {
+  margin: 0 0 28px; font-size: clamp(15px, 1.45vw, 19px); font-weight: 560;
+  color: #101112; line-height: 1.55; letter-spacing: .025em; text-transform: uppercase;
+}
+.portfolio-detail .story-highlight {
+  position: relative; display: inline-block; padding: 0 .18em; white-space: nowrap;
+  --fill: #111; --ink: white;
+}
+.portfolio-detail .story-brand { --fill: #a5fa19; --ink: #101112; font-weight: 850; }
+.portfolio-detail .story-highlight::after {
+  content: attr(data-phrase) / ""; position: absolute; inset: 0; padding: 0 .18em;
+  color: var(--ink); background: var(--fill);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-detail[open] .story-highlight::after { animation: heineken-highlight 6s ease-in-out infinite; }
+  .portfolio-detail[open] .story-brand::after { animation-delay: -.9s; }
+  @keyframes heineken-highlight {
+    0%, 6% { clip-path: inset(0 100% 0 0); }
+    24%, 73% { clip-path: inset(0); }
+    93%, 100% { clip-path: inset(0 0 0 100%); }
+  }
+}
+
+#project-dialog .portfolio-services, #project-dialog .portfolio-rail,
+#project-dialog.portfolio-detail .dialog-copy > a[download] { display: none; }
+#project-dialog.portfolio-detail .portfolio-services {
+  display: block; text-align: center; padding: 0 clamp(16px, 3vw, 36px) 24px;
+  font-size: clamp(11px, 1vw, 14px); font-weight: 750; text-transform: uppercase; line-height: 1.6;
+}
+.portfolio-services p { margin: 0; }
+#project-dialog.portfolio-detail .portfolio-rail {
+  display: grid; justify-items: center; position: absolute; inset: 0 auto 0 0;
+  width: 1.25rem; overflow: hidden; pointer-events: none; background: #101019; color: #e8e8e8;
+}
+#project-dialog.portfolio-detail .portfolio-rail-right { left: auto; right: 0; }
+.portfolio-detail .gallery-image-wrap > img { box-sizing: border-box; padding-inline: 1.25rem; }
+.portfolio-detail:not([data-event="heineken"]) .gallery-image-wrap > img { object-fit: cover; }
+.portfolio-track { width: max-content; height: max-content; font-size: 10px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
+.portfolio-track span { display: block; writing-mode: vertical-rl; white-space: pre; }
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-detail[open] .portfolio-track { animation: portfolio-rail-scroll 48s linear infinite; }
+  .portfolio-detail[open] .portfolio-services { animation: portfolio-services-fade 8s ease-in-out infinite; }
+}
+@keyframes portfolio-rail-scroll { to { transform: translateY(-50%); } }
+@keyframes portfolio-services-fade { 0%, 40%, 100% { opacity: 1; } 68%, 73% { opacity: 0; } }
